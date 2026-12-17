@@ -14,6 +14,12 @@ import {
 } from "lucide-react";
 import Portrait from "./Portrait";
 const pages = ["Home", "Work", "Research", "Skills", "About", "Contact"];
+const publications = [
+  ["dJGQJTF8", "India Loitering", "Dec 2026", "Post"],
+  ["dFhhyKEi", "The Dem Revival", "Nov 2026", "Post"],
+  ["dab5x9Vn", "Dictator Mbappé and the CCP curveball.", "Oct 2026", "Article"],
+  ["dXWUT3Gk", "Who Is Responsible?", "Sep 2026", "Article"],
+] as const;
 const projects = [
   [
     "Derm AI",
@@ -288,13 +294,26 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
             Notes on a<br />
             <em>changing world.</em>
           </Heading>
+          <div className="publications">
+            {publications.map(([id, title, month, kind]) => (
+              <a
+                key={id}
+                href={"https://lnkd.in/p/" + id}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={"/notes/" + id + ".webp"} alt="" loading="lazy" />
+                <span>
+                  <small>
+                    LinkedIn {kind} · {month}
+                  </small>
+                  {title}
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           {children}
-          <a
-            className="mb-8"
-            href="https://www.linkedin.com/in/mihiragashe/recent-activity/articles/"
-          >
-            Articles on LinkedIn <ArrowUpRight />
-          </a>
           {[
             "India’s transition to unmanned aerial warfare",
             "Cognitive warfare and the information environment",
