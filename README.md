@@ -13,3 +13,5 @@ The renderer reads public/portrait.bin as 256 × 200 unsigned luminance samples,
 ## Hero previews
 
 [Desktop](docs/desktop.jpg) · [Mobile](docs/mobile.jpg)
+
+Skill icons come from Simple Icons (CC0), Maltego's site favicon and [Lobe Icons](https://github.com/lobehub/lobe-icons) (Codex icon, MIT). Brand marks belong to their respective owners.

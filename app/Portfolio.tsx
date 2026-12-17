@@ -1,4 +1,5 @@
 "use client";
+import Skills from "./Skills";
 import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import {
@@ -12,7 +13,7 @@ import {
   Sprout,
 } from "lucide-react";
 import Portrait from "./Portrait";
-const pages = ["Home", "Work", "Research", "About", "Contact"];
+const pages = ["Home", "Work", "Research", "Skills", "About", "Contact"];
 const projects = [
   [
     "Derm AI",
@@ -62,7 +63,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
         pages[
           window.scrollY + innerHeight >=
           document.documentElement.scrollHeight - 3
-            ? 4
+            ? pages.length - 1
             : Math.max(
                 0,
                 sections.filter(
@@ -126,8 +127,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           <div className="intro">
             <h1>
               <span className="name">Mihir Agashe</span>
-              Making sense of
-              <br />a world <em>in motion.</em>
+              <em>in motion.</em>
             </h1>
             <p>
               Exploring the intersection of technology, intelligence and human
@@ -278,9 +278,6 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
               <p>{body}</p>
             </details>
           ))}
-          <a className="cta mt-8" href="https://www.behance.com/mihiragashe">
-            View on Behance <ArrowUpRight />
-          </a>
         </section>
         <section id="research">
           <div className="label">
@@ -292,6 +289,12 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
             <em>changing world.</em>
           </Heading>
           {children}
+          <a
+            className="mb-8"
+            href="https://www.linkedin.com/in/mihiragashe/recent-activity/articles/"
+          >
+            Articles on LinkedIn <ArrowUpRight />
+          </a>
           {[
             "India’s transition to unmanned aerial warfare",
             "Cognitive warfare and the information environment",
@@ -310,6 +313,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
             business intelligence.
           </p>
         </section>
+        <Skills />
         <section id="about">
           <div className="label">
             <i />
@@ -372,6 +376,9 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
             </a>
             <a className="cta" href="https://www.linkedin.com/in/mihiragashe/">
               LinkedIn <ArrowUpRight />
+            </a>
+            <a className="cta" href="https://www.behance.com/mihiragashe">
+              Behance <ArrowUpRight />
             </a>
             <a className="ml-6" href="#home">
               Back to top ↑

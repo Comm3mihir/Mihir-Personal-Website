@@ -417,7 +417,7 @@ header {
 }
 #home {
   background:
-    radial-gradient(ellipse at 76% 48%, #10182d 0%, transparent 42%), #030407;
+    radial-gradient(ellipse at 76% 48%, #080b12 0%, transparent 31%), #030407;
 }
 .portrait {
   position: absolute;
@@ -429,6 +429,7 @@ header {
   pointer-events: none;
 }
 .portrait canvas {
+  opacity: 0.57;
   width: 100%;
   height: 100%;
   display: block;
@@ -500,7 +501,7 @@ header {
     flex-direction: column;
     padding: 90px 6% 65px;
     background:
-      radial-gradient(ellipse at 50% 68%, #10182d, transparent 43%), #030407;
+      radial-gradient(ellipse at 50% 68%, #080b12, transparent 30%), #030407;
   }
   .portrait {
     position: relative;
@@ -519,5 +520,99 @@ header {
   }
   .portrait {
     width: 41%;
+  }
+}
+#skills {
+  background: linear-gradient(#050609, #090c14, #050609);
+}
+#skills-list {
+  margin: 26px -7.2vw 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+}
+.lane {
+  border-top: 1px solid var(--hair);
+  overflow: hidden;
+}
+.lane:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.belt,
+.collection,
+.discipline,
+.discipline span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.belt {
+  animation: marquee linear infinite;
+}
+.lane:nth-child(even) .belt {
+  animation-direction: reverse;
+  animation-delay: -16s;
+}
+.lane:nth-child(3) .belt {
+  animation-delay: -5s;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.discipline {
+  gap: clamp(26px, 3vw, 58px);
+  padding: 26px 0 26px 4vw;
+}
+.discipline h3 {
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #91b4ed;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.discipline span {
+  gap: 10px;
+  font-size: clamp(16px, 1.45vw, 23px);
+  letter-spacing: -0.035em;
+  color: #c1c8d6;
+}
+.discipline img {
+  width: 1.18em;
+  height: 1.18em;
+  object-fit: contain;
+  filter: brightness(0) invert(0.93);
+}
+.discipline img[src$=".png"] {
+  filter: grayscale(1);
+}
+.expanded #skills-list {
+  margin-inline: 0;
+  mask-image: none;
+}
+.expanded :is(.belt, .collection, .discipline) {
+  width: 100%;
+  flex-wrap: wrap;
+  animation: none;
+}
+.expanded .discipline {
+  gap: 18px 30px;
+  padding: 24px 0;
+}
+.expanded .discipline h3 {
+  width: 100%;
+}
+#skills button {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  #skills button {
+    display: none;
   }
 }
