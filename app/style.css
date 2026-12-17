@@ -433,36 +433,67 @@ header {
   height: 100%;
   display: block;
 }
-.readout {
-  position: absolute;
-  color: #8594ae;
-  font:
-    10px/1.7 ui-monospace,
-    monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  max-width: 49%;
+.portrait {
+  container-type: inline-size;
 }
-.readout div {
+.eye-band {
+  position: absolute;
+  top: 50%;
+  left: -4%;
+  width: 108%;
   overflow: hidden;
-  text-overflow: ellipsis;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #060a13 23% 77%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11% 89%, transparent);
+  font:
+    500 clamp(8px, 1.95cqw, 14px)/1.05 ui-monospace,
+    monospace;
+  letter-spacing: -0.035em;
+  color: #789bec;
+  padding-block: 0.12em;
+}
+.signal-line,
+.signal-copy {
+  display: flex;
+  justify-content: center;
   white-space: nowrap;
 }
-.readout span {
-  color: #bdcbe1;
+.signal-copy {
+  flex: none;
+  align-items: center;
 }
-.readout:nth-child(2),
-.readout:nth-child(3) {
-  top: 0;
+.signal-copy[aria-hidden="true"] {
+  opacity: 0.55;
 }
-.readout:nth-child(4),
-.readout:nth-child(5) {
-  bottom: 0;
+.signal-copy span {
+  display: flex;
+  align-items: center;
+  gap: 0.46em;
 }
-.readout:nth-child(3),
-.readout:nth-child(5) {
-  right: 0;
-  text-align: right;
+.signal-copy span::before {
+  content: "·";
+  margin-left: 0.46em;
+}
+.signal-copy strong {
+  color: #bad5ff;
+  font-weight: 700;
+  max-width: 21ch;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.signal-line:nth-child(odd) {
+  color: #889dde;
+}
+.signal-line:nth-child(2) strong {
+  color: #e0eeff;
+}
+.signal-line:nth-child(4) strong:last-child[data-readout="ref"] {
+  max-width: 15ch;
+}
+@media (max-width: 400px) {
+  .signal-copy strong {
+    max-width: 17ch;
+  }
 }
 @media (max-width: 800px) {
   #home {
@@ -481,9 +512,6 @@ header {
     height: min(97vw, 540px);
     margin-top: 28px;
   }
-  .readout {
-    font-size: 9px;
-  }
 }
 @media (min-width: 801px) and (max-width: 960px) {
   h1 {
@@ -491,8 +519,5 @@ header {
   }
   .portrait {
     width: 41%;
-  }
-  .readout {
-    font-size: 9px;
   }
 }

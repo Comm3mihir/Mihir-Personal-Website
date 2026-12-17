@@ -52,8 +52,9 @@ export default function Portrait() {
     const controller = new AbortController();
     const { signal } = controller;
     function write(id: string, text: string) {
-      const el = root.querySelector('[data-readout="' + id + '"]')!;
-      if (el.textContent !== text) el.textContent = text;
+      root.querySelectorAll('[data-readout="' + id + '"]').forEach((el) => {
+        if (el.textContent !== text) el.textContent = text;
+      });
     }
     const face = mountPortrait(root.querySelector("canvas")!, signal);
     write("platform", platform());
@@ -148,33 +149,40 @@ export default function Portrait() {
   return (
     <div className="portrait" ref={frame}>
       <canvas aria-hidden="true" />
-      {[
-        [
-          ["platform", ""],
-          ["screen", "Screen"],
-        ],
-        [
-          ["power", "Power"],
-          ["network", "Net"],
-        ],
-        [
-          ["cursor", "XY"],
-          ["scroll", "Scroll"],
-        ],
-        [
-          ["time", "Local"],
-          ["elapsed", "Session"],
-          ["ref", "Ref"],
-        ],
-      ].map((group) => (
-        <div className="readout" key={group[0][0]}>
-          {group.map(([id, label]) => (
-            <div key={id}>
-              {label} <span data-readout={id}>—</span>
-            </div>
-          ))}
-        </div>
-      ))}
+      <div className="eye-band">
+        {[
+          [
+            ["platform", ""],
+            ["screen", "screen"],
+          ],
+          [
+            ["time", "local"],
+            ["cursor", "xy"],
+            ["scroll", "scroll"],
+          ],
+          [
+            ["network", "network"],
+            ["power", "battery"],
+          ],
+          [
+            ["elapsed", "session"],
+            ["ref", "via"],
+          ],
+        ].map((group) => (
+          <div className="signal-line" key={group[0][0]}>
+            {[-1, 0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy !== 0} className="signal-copy">
+                {group.map(([id, label]) => (
+                  <span key={id}>
+                    {label && label + " "}
+                    <strong data-readout={id}>—</strong>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

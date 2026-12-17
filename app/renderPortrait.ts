@@ -29,6 +29,7 @@ export function mountPortrait(canvas: HTMLCanvasElement, signal: AbortSignal) {
   const ink = atlas.getContext("2d")!;
   let tile = 0,
     size = 0;
+  const band = canvas.parentElement!.querySelector<HTMLElement>(".eye-band")!;
   function layout() {
     const dpr = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
     width = canvas.width = Math.round(canvas.clientWidth * dpr);
@@ -140,6 +141,19 @@ export function mountPortrait(canvas: HTMLCanvasElement, signal: AbortSignal) {
       ay = Math.sin(tilt),
       cx = Math.cos(turn),
       cy = Math.cos(tilt);
+    // Match the projected pupil center even when the portrait is width-limited.
+    const faceHeight = Math.min(width / 0.8, height);
+    const eyeY = -0.14 * faceHeight,
+      eyeZ = 0.224 * faceHeight;
+    const projected =
+      (eyeY * cy + eyeZ * ay) * (1 + ((eyeZ - eyeY * ay) * 0.14) / radius);
+    band.style.transform =
+      "translateY(calc(-50% + " +
+      ((projected / height) * canvas.clientHeight).toFixed(1) +
+      "px))";
+    band.style.opacity = String(
+      Math.min(1, rise * 2) * Math.max(0, 1 - sc * 1.65),
+    );
     for (const dot of dots) {
       const { x, y, depth, release, seed, tone } = dot;
       const dissolve = Math.max(0, (sc - release) * 3);
