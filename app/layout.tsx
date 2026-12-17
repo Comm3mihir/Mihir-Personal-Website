@@ -21,7 +21,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Mihir Agashe",
-              sameAs: ["https://github.com/Comm3mihir"],
+              sameAs: [
+                "https://github.com/Comm3mihir",
+                "https://www.linkedin.com/in/mihiragashe/",
+                "https://www.behance.com/mihiragashe",
+              ],
               knowsAbout: [
                 "Computer Engineering",
                 "Artificial intelligence",

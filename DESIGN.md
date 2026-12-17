@@ -4,4 +4,4 @@ In Chrome at 1280px, Interlatent places a slim wordmark and links above a center
 
 Mihir Agashe
 ============
-Use open-source Inter and Instrument Serif, warm white on ink, a cobalt limb and violet highlights. Turn the ellipse into an active glass selection. The globe (Natural Earth public domain geography) presents illustrative connections, not live data. Follow the opening statement with evidence in a working product, project studies, research index, disciplines and contact. Use native anchors, expandable details and reduced-motion fallbacks.
+Use open-source Inter and Instrument Serif, warm white on ink, cobalt light and violet highlights. Turn the ellipse into an active glass selection. The ASCII hero uses a Canvas glyph atlas and browser-reported telemetry. Missing readings display a dash. Follow the opening statement with evidence in a working product, project studies, research index, disciplines and contact. Use native anchors, expandable details and reduced-motion fallbacks.

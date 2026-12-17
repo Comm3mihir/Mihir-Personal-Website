@@ -8,13 +8,10 @@ import {
   Menu,
   X,
   Plus,
-  Globe2,
   ScanLine,
   Sprout,
-  Wheat,
-  Layers,
 } from "lucide-react";
-import Globe from "./Globe";
+import Portrait from "./Portrait";
 const pages = ["Home", "Work", "Research", "About", "Contact"];
 const projects = [
   [
@@ -24,22 +21,10 @@ const projects = [
     "Skin photographs vary with lighting and framing. Derm AI explores how image-based AI can help interpret those photographs. The key question is how to convey uncertainty without presenting an image prediction as a diagnosis.",
   ],
   [
-    "FasalBaat",
-    "Conversational AI for agriculture",
-    Wheat,
-    "A farming question often depends on context left out of the first message. FasalBaat explores conversational AI as a way to gather that context. Crop, location and season can change what counts as a useful answer.",
-  ],
-  [
     "Khet.io",
     "Agricultural computer vision",
     Sprout,
     "Field images capture changing light, backgrounds and plant conditions. Khet.io approaches agricultural image analysis through computer vision. The challenge is distinguishing meaningful visual cues from changes in the photograph itself.",
-  ],
-  [
-    "Travaa",
-    "Business intelligence & CRM",
-    Layers,
-    "Customer information can get lost between teams. This work connects CRM workflows with business intelligence and digital transformation. A useful report starts with understanding who records each customer interaction and who acts on it.",
   ],
 ] as const;
 const github = "https://github.com/Comm3mihir";
@@ -136,27 +121,11 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
         </button>
       </header>
       <main>
-        <section
-          id="home"
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse") {
-              e.currentTarget.style.setProperty(
-                "--x",
-                (e.clientX / innerWidth - 0.5) * 20 + "px",
-              );
-              e.currentTarget.style.setProperty(
-                "--y",
-                (e.clientY / innerHeight - 0.5) * 18 + "px",
-              );
-            }
-          }}
-        >
-          <Globe />
+        <section id="home">
+          <Portrait />
           <div className="intro">
-            <div className="label">
-              <i /> Mihir Agashe
-            </div>
             <h1>
+              <span className="name">Mihir Agashe</span>
               Making sense of
               <br />a world <em>in motion.</em>
             </h1>
@@ -196,9 +165,6 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
               <span />
               Scroll to explore
             </a>
-            <div>
-              <Globe2 size={15} /> Global intelligence
-            </div>
           </div>
         </section>
         <section id="work">
@@ -312,6 +278,9 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
               <p>{body}</p>
             </details>
           ))}
+          <a className="cta mt-8" href="https://www.behance.com/mihiragashe">
+            View on Behance <ArrowUpRight />
+          </a>
         </section>
         <section id="research">
           <div className="label">
@@ -378,7 +347,6 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           </div>
           {[
             "Education / Computer Engineering graduate",
-            "Experience / Travaa · Business analytics and CRM",
             "Independent development / SIGNAL",
           ].map((t) => (
             <div key={t} className="line">
@@ -398,12 +366,17 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
             Open to research, intelligence, analytics and technology
             opportunities.
           </p>
-          <a className="cta" href={github}>
-            GitHub <ArrowUpRight />
-          </a>
-          <a className="ml-6" href="#home">
-            Back to top ↑
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a className="cta" href={github}>
+              GitHub <ArrowUpRight />
+            </a>
+            <a className="cta" href="https://www.linkedin.com/in/mihiragashe/">
+              LinkedIn <ArrowUpRight />
+            </a>
+            <a className="ml-6" href="#home">
+              Back to top ↑
+            </a>
+          </div>
         </section>
       </main>
     </MotionConfig>

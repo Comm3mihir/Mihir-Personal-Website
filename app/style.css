@@ -96,68 +96,6 @@ section {
     radial-gradient(ellipse at 80% 42%, #101932 0%, transparent 50%),
     radial-gradient(ellipse at 60% 88%, #15112470, transparent 46%), #030407;
 }
-#home:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    #030407 5%,
-    #030407ca 32%,
-    transparent 60%
-  );
-  pointer-events: none;
-}
-.globe {
-  position: absolute;
-  width: min(81vw, 129vh);
-  left: 80%;
-  top: 54%;
-  translate: -50% -50%;
-  transform: translate(var(--x, 0), var(--y, 0));
-  transition: transform 1s ease-out;
-  mix-blend-mode: screen;
-  z-index: -2;
-  animation: drift 25s ease-in-out alternate infinite;
-}
-.globe svg {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-.globe img {
-  width: 100%;
-}
-.ray {
-  animation: travel linear infinite;
-}
-.pulse {
-  animation: pulse 4s infinite;
-}
-@keyframes travel {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-@keyframes drift {
-  from {
-    rotate: -3deg;
-  }
-  to {
-    rotate: 3deg;
-  }
-}
-@keyframes pulse {
-  from {
-    r: 4;
-    opacity: 1;
-  }
-  to {
-    r: 25;
-    opacity: 0;
-  }
-}
 .label,
 .base div,
 .base a,
@@ -406,16 +344,6 @@ h3 {
     line-height: 1.6;
     margin: 20px 0 26px;
   }
-  .globe {
-    top: auto;
-    bottom: max(-80vw, -535px);
-    left: 63%;
-    translate: -50% 0;
-    width: min(165vw, 1100px);
-  }
-  #home:after {
-    background: linear-gradient(#030407 29%, transparent 65%, #03040760);
-  }
   .base {
     bottom: 18px;
   }
@@ -467,7 +395,6 @@ h3 {
     animation: none !important;
     transition: none !important;
   }
-  .globe,
   h2 {
     transform: none !important;
   }
@@ -475,24 +402,97 @@ h3 {
     opacity: 1 !important;
   }
 }
-.globe img {
-  mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
-}
 @media (min-width: 801px) {
-  .globe {
-    left: 85%;
-    width: min(79vw, 115vh);
-    top: 56%;
-  }
   .intro p {
     max-width: min(41vw, 530px);
   }
 }
-@media (max-width: 800px) {
-  .globe {
-    bottom: max(-60vw, -410px);
-  }
-}
 header {
   background: linear-gradient(#050609fa, #050609aa 45%, transparent);
+}
+.name {
+  display: block;
+  margin-bottom: 0.24em;
+  color: var(--paper);
+}
+#home {
+  background:
+    radial-gradient(ellipse at 76% 48%, #10182d 0%, transparent 42%), #030407;
+}
+.portrait {
+  position: absolute;
+  right: 3%;
+  width: 43%;
+  height: min(76svh, 54vw);
+  top: 52%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.portrait canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.readout {
+  position: absolute;
+  color: #8594ae;
+  font:
+    10px/1.7 ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  max-width: 49%;
+}
+.readout div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.readout span {
+  color: #bdcbe1;
+}
+.readout:nth-child(2),
+.readout:nth-child(3) {
+  top: 0;
+}
+.readout:nth-child(4),
+.readout:nth-child(5) {
+  bottom: 0;
+}
+.readout:nth-child(3),
+.readout:nth-child(5) {
+  right: 0;
+  text-align: right;
+}
+@media (max-width: 800px) {
+  #home {
+    flex-direction: column;
+    padding: 90px 6% 65px;
+    background:
+      radial-gradient(ellipse at 50% 68%, #10182d, transparent 43%), #030407;
+  }
+  .portrait {
+    position: relative;
+    order: 2;
+    transform: none;
+    right: auto;
+    top: auto;
+    width: 100%;
+    height: min(97vw, 540px);
+    margin-top: 28px;
+  }
+  .readout {
+    font-size: 9px;
+  }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  h1 {
+    font-size: 6.15vw;
+  }
+  .portrait {
+    width: 41%;
+  }
+  .readout {
+    font-size: 9px;
+  }
 }
